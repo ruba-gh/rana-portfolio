@@ -20,18 +20,17 @@
   const nav = site.categories.map(category => link(category.title, categoryURL(category), page === 'category' && id === category.id)).join('');
   const social = `<div class="social-navigation"><a href="mailto:${esc(site.email)}" aria-label="Email Rana"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 6 9 7 9-7"/></svg></a><a href="https://www.instagram.com/cream_peach_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".7"/></svg></a><a href="https://www.tiktok.com/@cream_peach_" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v12a5 5 0 1 1-5-5M14 3c0 5 4 6 7 6M14 3h3"/></svg></a></div>`;
   const name = esc(site.name).replace(' ', ' <br>');
-  document.querySelector('#site-header').innerHTML = `<header class="artist-sidebar"><div class="artist-heading"><a class="artist-identity" href="index.html" aria-label="${esc(site.name)} home"><span class="brand-symbol" aria-hidden="true"><img src="${esc(site.logo)}" alt=""></span><h1>${name}</h1></a><p class="artist-role">${esc(site.role).replace(' &amp; ', '<br>&amp; ')}</p><a class="artist-email" href="mailto:${esc(site.email)}">${esc(site.email)}</a></div><button class="menu-toggle" aria-expanded="false" aria-controls="portfolio-navigation">Menu <span aria-hidden="true">☰</span></button><nav id="portfolio-navigation" aria-label="Portfolio navigation"><div class="category-navigation">${link('Selected work', 'index.html', page === 'home')}${nav}</div><details class="project-navigation"><summary>Browse by project</summary><div>${listedProjects.map(p => link(p.title, projectURL(p), page === 'project' && id === p.id)).join('')}</div></details><div class="personal-navigation">${link('About', 'about.html', page === 'about')}${link('Contact', 'contact.html', page === 'contact')}</div>${social}</nav></header>`;
+  document.querySelector('#site-header').innerHTML = `<header class="artist-sidebar"><div class="artist-heading"><a class="artist-identity" href="index.html" aria-label="${esc(site.name)} home"><span class="brand-symbol" aria-hidden="true"><img src="${esc(site.logo)}" alt=""></span><h1>${name}</h1></a><p class="artist-role">${esc(site.role).replace(' &amp; ', '<br>&amp; ')}</p><a class="artist-email" href="mailto:${esc(site.email)}">${esc(site.email)}</a></div><button class="menu-toggle" aria-expanded="false" aria-controls="portfolio-navigation">Menu <span aria-hidden="true">☰</span></button><nav id="portfolio-navigation" aria-label="Portfolio navigation"><div class="category-navigation">${nav}</div><details class="project-navigation"><summary>Browse by project</summary><div>${listedProjects.map(p => link(p.title, projectURL(p), page === 'project' && id === p.id)).join('')}</div></details><div class="personal-navigation">${link('About', 'about.html', page === 'about')}${link('Contact', 'contact.html', page === 'contact')}</div>${social}</nav></header>`;
   const video = (project, media) => `<video controls playsinline preload="none"${media.poster ? ` poster="${esc(media.poster)}"` : ''} aria-label="${esc(media.caption || project.title)}"><source src="${esc(media.src)}" type="video/mp4">Your browser does not support video playback. <a href="${esc(media.src)}">Download animation</a>.</video>`;
-  function tile(project, media, showVideo) {
+  function tile(project, media) {
     const title = media.title || project.title;
     const requestedLayout = media.galleryLayout ?? media.layout;
     const layout = ['full','wide','narrow','portrait'].includes(requestedLayout) ? requestedLayout : 'full';
-    const isVideo = media.type === 'video';
     const href = projectURL(project);
     const label = media.alt || media.caption || title;
-    const image = `<img src="${esc(isVideo ? media.poster : media.src)}" alt="${esc(label)}" loading="lazy">`;
+    const image = `<img src="${esc(media.src)}" alt="${esc(label)}" loading="lazy">`;
     let visual;
-    if (isVideo && (showVideo || project.galleryOnly)) {
+    if (media.type === 'video') {
       visual = video(project, media);
     } else if (project.galleryOnly) {
       visual = `<button type="button" class="enlarge-image" data-fullsize="${esc(media.src)}" data-caption="${esc(media.caption || label)}" aria-label="Enlarge ${esc(label)}">${image}<span>View full size</span></button>`;
@@ -39,15 +38,11 @@
       visual = `<a class="art-link" href="${esc(href)}">${image}<span class="art-hover">${esc(title)}<span>View project</span></span></a>`;
     }
     const caption = project.galleryOnly ? esc(title) : link(title, href);
-    return `<figure class="gallery-item reveal work-${layout}">${visual}<figcaption>${caption}<span>${esc(project.subtitle)}${showVideo && project.year ? ` · ${esc(project.year)}` : ''}</span></figcaption></figure>`;
+    return `<figure class="gallery-item reveal work-${layout}">${visual}<figcaption>${caption}<span>${esc(project.subtitle)}${project.year ? ` · ${esc(project.year)}` : ''}</span></figcaption></figure>`;
   }
   function missing(title, text) {
     document.title = `${title} — ${site.name}`;
-    content.innerHTML = `<section class="empty-state"><h2 class="page-title">${esc(title)}</h2><p>${esc(text)}</p>${link('View selected work →', 'index.html')}</section>`;
-  }
-  if (page === 'home') {
-    const selected = projects.flatMap(project => project.media.filter(media => Number.isFinite(media.homeOrder)).map(media => ({project, media}))).sort((a,b) => a.media.homeOrder - b.media.homeOrder);
-    content.innerHTML = selected.length ? `<div class="work-gallery">${selected.map(({project,media}) => tile(project,media,false)).join('')}</div>` : '<p class="empty-state">Selected work is coming soon.</p>';
+    content.innerHTML = `<section class="empty-state"><h2 class="page-title">${esc(title)}</h2><p>${esc(text)}</p>${link('View galleries →', 'index.html')}</section>`;
   }
   if (page === 'category') {
     const category = site.categories.find(c => c.id === id);
@@ -55,7 +50,7 @@
     else {
       document.title = `${category.title} — ${site.name}`;
       const matches = projects.flatMap(project => project.media.filter(media => (media.categories ?? project.categories).includes(id)).map(media => ({project,media})));
-      content.innerHTML = `<h2 class="page-title">${esc(category.title)}</h2>` + (matches.length ? `<div class="work-gallery">${matches.map(({project,media}) => tile(project,media,true)).join('')}</div>` : '<p class="empty-state">New work is coming soon.</p>');
+      content.innerHTML = `<h2 class="page-title">${esc(category.title)}</h2>` + (matches.length ? `<div class="work-gallery">${matches.map(({project,media}) => tile(project,media)).join('')}</div>` : '<p class="empty-state">New work is coming soon.</p>');
     }
   }
   if (page === 'project') {
@@ -69,7 +64,7 @@
       const current = listedProjects.indexOf(project);
       const previous = current > 0 ? listedProjects[current - 1] : null;
       const next = listedProjects[current + 1];
-      content.innerHTML = `<header class="project-header"><h2>${esc(project.title)}</h2><p>${esc(project.description)}</p></header>${items || '<p>New work is coming soon.</p>'}<nav class="project-pagination" aria-label="More projects">${previous ? link('← ' + previous.title, projectURL(previous)) : ''}${link('All work', 'index.html')}${next ? link(next.title + ' →', projectURL(next)) : ''}</nav>`;
+      content.innerHTML = `<header class="project-header"><h2>${esc(project.title)}</h2><p>${esc(project.description)}</p></header>${items || '<p>New work is coming soon.</p>'}<nav class="project-pagination" aria-label="More projects">${previous ? link('← ' + previous.title, projectURL(previous)) : ''}${link('Galleries', 'index.html')}${next ? link(next.title + ' →', projectURL(next)) : ''}</nav>`;
     }
   }
   content.insertAdjacentHTML('beforeend', `<footer class="site-footer"><span>© <span class="year">${new Date().getFullYear()}</span> ${esc(site.name)}</span><a href="#content">Back to top ↑</a></footer>`);

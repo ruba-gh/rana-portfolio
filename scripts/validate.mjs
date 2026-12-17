@@ -31,8 +31,6 @@ for (const project of projects) {
     if(media.type==='image')assert(media.alt,'Images need alternative text');
     if(media.poster)file(media.poster);
     if(media.categories !== undefined)checkCategories(media.categories);
-    assert(media.homeOrder == null || Number.isFinite(media.homeOrder),'homeOrder must be a number or null');
-    if(media.type==='video' && Number.isFinite(media.homeOrder))assert(media.poster,'Featured videos need posters');
     assert(['full','wide','narrow','portrait'].includes(media.layout),'Unknown media layout');
   }
 }

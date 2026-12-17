@@ -6,10 +6,10 @@ A buildless HTML/CSS/JavaScript portfolio. Hosted by GitHub Pages. Open `index.h
 
 | File / folder | Purpose |
 | --- | --- |
-| `data/projects.js` | **All projects, media, categories, homepage selection, and shared identity** |
-| `project.html` | One shared project detail page: `project.html?id=doppelganger` |
+| `data/projects.js` | **All projects, media, categories, and shared identity** |
+| `project.html` | One shared project detail page: `project.html?id=sanat-al-tabaa` |
 | `category.html` | One shared category gallery: `category.html?id=characters` |
-| `index.html` | Homepage shell; selected artwork comes from the data file |
+| `index.html` | Entry point redirecting to the Character design gallery |
 | `about.html`, `contact.html` | Editable About and Contact text |
 | `js/portfolio.js` | Shared header, navigation, galleries, and project renderer |
 | `js/interactions.js` | Mobile menu, image viewer, fade-in, video behavior |
@@ -17,7 +17,6 @@ A buildless HTML/CSS/JavaScript portfolio. Hosted by GitHub Pages. Open `index.h
 | `assets/projects/<project-id>/` | Each project's images, videos, and posters |
 | `assets/brand/` | Logo and icon assets |
 | `assets/fonts/` | Local font files |
-| `assets/archive/` | Retained original artwork that is not currently displayed |
 | `scripts/validate.mjs` | Check the data and file references with `node scripts/validate.mjs` |
 
 The small old project/category HTML files are compatibility redirects. Keep them so old bookmarks continue to work. There is no need to copy them for new projects. `CNAME` preserves the custom domain.
@@ -43,7 +42,6 @@ The small old project/category HTML files are compatibility redirects. Keep them
       "src": "assets/projects/my-project/character-sheet.webp",
       "alt": "Character poses and expression studies",
       "caption": "Character development",
-      "homeOrder": 10,
       "layout": "full"
     },
     {
@@ -53,7 +51,6 @@ The small old project/category HTML files are compatibility redirects. Keep them
       "poster": "assets/projects/my-project/poster.jpg",
       "caption": "Animation test",
       "categories": ["animation"],
-      "homeOrder": null,
       "layout": "full"
     }
   ]
@@ -66,7 +63,6 @@ The new page and navigation link appear automatically at `project.html?id=my-pro
 
 - **Which project?** Place the media object inside that project's `media` array. Move it to another project by moving the object. Update `src` if you also move the asset file.
 - **Which categories?** Project `categories` supplies the defaults. A media object's `categories` overrides them: `["characters"]`, `["posters", "characters"]`, or `[]` to hide that item from category galleries. It still appears inside its project. Existing media has explicit categories so videos and still images can be placed separately.
-- **Homepage?** Set media `homeOrder` to a number, smallest first. Set it to `null` to remove it from the homepage. A featured video uses its poster on the homepage and plays inside its project/category.
 - **Tile title?** Optional media `title` overrides the project title in galleries.
 - **Layout?** `full` is full width; `wide` and `narrow` form an asymmetric 7/5 pair; `portrait` is centered and narrower. On phones all tiles become one column.
 - **Hide an entire project?** Set `published` to `false`; it disappears from navigation, galleries, and public project rendering. The files still exist in this public repo, so this is not private storage.
