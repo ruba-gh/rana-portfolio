@@ -45,7 +45,7 @@ window.PORTFOLIO = {
           id: "poster",
           title: "سنة الطبعة",
           type: "image",
-          src: "assets/projects/sanat-al-tabaa/poster.png", // TODO: صورة البوستر الأصلية posterrr.png.
+          src: "assets/projects/sanat-al-tabaa/poster.png",
           alt: "بوستر سنة الطبعة، ثلاث شخصيات على خلفية بحر وسماء عند الغروب",
           caption: "سنة الطبعة",
           categories: ["posters"],
@@ -57,7 +57,7 @@ window.PORTFOLIO = {
           id: "animation-1",
           title: "سنة الطبعة · Animation 1",
           type: "video",
-          src: "assets/projects/sanat-al-tabaa/animation-1.mp4", // TODO: ارفعي مقطع سنة الطبعة 1 هنا.
+          src: "assets/projects/sanat-al-tabaa/animation-1.mp4",
           caption: "سنة الطبعة · Animation 1",
           categories: ["animation"],
           homeOrder: null,
@@ -67,7 +67,7 @@ window.PORTFOLIO = {
           id: "animation-2",
           title: "سنة الطبعة · Animation 2",
           type: "video",
-          src: "assets/projects/sanat-al-tabaa/animation-2.mp4", // TODO: ارفعي مقطع سنة الطبعة 2 هنا.
+          src: "assets/projects/sanat-al-tabaa/animation-2.mp4",
           caption: "سنة الطبعة · Animation 2",
           categories: ["animation"],
           homeOrder: null,
@@ -77,7 +77,7 @@ window.PORTFOLIO = {
           id: "animation-3",
           title: "سنة الطبعة · Animation 3",
           type: "video",
-          src: "assets/projects/sanat-al-tabaa/animation-3.mp4", // TODO: ارفعي مقطع سنة الطبعة 3 هنا.
+          src: "assets/projects/sanat-al-tabaa/animation-3.mp4",
           caption: "سنة الطبعة · Animation 3",
           categories: ["animation"],
           homeOrder: null,
@@ -98,7 +98,7 @@ window.PORTFOLIO = {
           id: "circus-tent",
           title: "Circus tent",
           type: "image",
-          src: "assets/projects/the-moving-circus/circus-tent.png", // TODO: الصورة الأصلية shoebox view tent-2.png.
+          src: "assets/projects/the-moving-circus/circus-tent.png",
           alt: "Cutaway painting of the circus tent with costumes, crates, and a lantern",
           caption: "Circus tent",
           homeOrder: null,
@@ -108,7 +108,7 @@ window.PORTFOLIO = {
           id: "noah-character-exploration",
           title: "Noah · Character exploration",
           type: "image",
-          src: "assets/projects/the-moving-circus/noah-character-exploration.png", // TODO: الصورة الأصلية noah character experiment-2.png.
+          src: "assets/projects/the-moving-circus/noah-character-exploration.png",
           alt: "Four early costume, pose, and color explorations for Noah",
           caption: "Noah · Character exploration",
           categories: ["characters"],
@@ -119,7 +119,7 @@ window.PORTFOLIO = {
           id: "noah-character-sheet",
           title: "Noah · Character sheet",
           type: "image",
-          src: "assets/projects/the-moving-circus/noah-character-sheet.png", // TODO: الصورة الأصلية noah character sheet.png2.png.
+          src: "assets/projects/the-moving-circus/noah-character-sheet.png",
           alt: "Noah’s character turnaround and facial expression studies",
           caption: "Noah · Character sheet",
           categories: ["characters"],
@@ -130,7 +130,7 @@ window.PORTFOLIO = {
           id: "storyboard-color-script",
           title: "Storyboard & color script",
           type: "image",
-          src: "assets/projects/the-moving-circus/storyboard-color-script.png", // TODO: الصورة الأصلية noah storyboardcolourscript.png.
+          src: "assets/projects/the-moving-circus/storyboard-color-script.png",
           alt: "Twelve storyboard panels following Noah from the circus entrance to a backstage encounter",
           caption: "Storyboard & color script",
           homeOrder: null,
