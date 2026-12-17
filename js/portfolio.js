@@ -3,7 +3,8 @@
   const data = window.PORTFOLIO;
   const content = document.querySelector('#content');
   const page = document.body.dataset.page;
-  const id = new URLSearchParams(location.search).get('id');
+  const requestedId = new URLSearchParams(location.search).get('id');
+  const id = page === 'category' && requestedId === 'illustration' ? 'posters' : requestedId;
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   if (!data?.site || !Array.isArray(data.projects)) {
     content.innerHTML = '<h2 class="page-title">Portfolio unavailable</h2><p>Please reload the page.</p>';
@@ -23,7 +24,8 @@
   const video = (project, media) => `<video controls playsinline preload="none"${media.poster ? ` poster="${esc(media.poster)}"` : ''} aria-label="${esc(media.caption || project.title)}"><source src="${esc(media.src)}" type="video/mp4">Your browser does not support video playback. <a href="${esc(media.src)}">Download animation</a>.</video>`;
   function tile(project, media, showVideo) {
     const title = media.title || project.title;
-    const layout = ['full','wide','narrow','portrait'].includes(media.layout) ? media.layout : 'full';
+    const requestedLayout = media.galleryLayout ?? media.layout;
+    const layout = ['full','wide','narrow','portrait'].includes(requestedLayout) ? requestedLayout : 'full';
     const isVideo = media.type === 'video';
     const href = projectURL(project);
     const label = media.alt || media.caption || title;

@@ -22,7 +22,7 @@ window.PORTFOLIO = {
         title: "Animation & animatics",
       },
       {
-        id: "illustration",
+        id: "posters",
         title: "Posters",
       },
       {
@@ -48,9 +48,10 @@ window.PORTFOLIO = {
           src: "assets/projects/sanat-al-tabaa/poster.png", // TODO: صورة البوستر الأصلية posterrr.png.
           alt: "بوستر سنة الطبعة، ثلاث شخصيات على خلفية بحر وسماء عند الغروب",
           caption: "سنة الطبعة",
-          categories: ["illustration"],
+          categories: ["posters"],
           homeOrder: null,
           layout: "portrait",
+          galleryLayout: "narrow",
         },
         {
           id: "animation-1",
@@ -263,7 +264,7 @@ window.PORTFOLIO = {
       description: "A personal illustrated poster.",
       published: true,
       galleryOnly: true,
-      categories: ["illustration"],
+      categories: ["posters"],
       media: [
         {
           id: "art-1",
@@ -271,18 +272,7 @@ window.PORTFOLIO = {
           src: "assets/projects/black-death/art-1.png",
           alt: "Black Death",
           caption: "Black Death",
-          categories: ["illustration"],
-          homeOrder: null,
-          layout: "narrow",
-        },
-        {
-          id: "basr",
-          title: "بسر",
-          type: "image",
-          src: "assets/projects/black-death/basr.jpg", // TODO: أضيفي بوستر بسر هنا.
-          alt: "بسر",
-          caption: "بسر",
-          categories: ["illustration"],
+          categories: ["posters"],
           homeOrder: null,
           layout: "narrow",
         },

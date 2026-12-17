@@ -35,7 +35,7 @@ The small old project/category HTML files are compatibility redirects. Keep them
   "year": "2026",
   "description": "A short introduction to this project.",
   "published": true,
-  "categories": ["characters", "illustration"],
+  "categories": ["characters", "posters"],
   "media": [
     {
       "id": "character-sheet",
@@ -65,7 +65,7 @@ The new page and navigation link appear automatically at `project.html?id=my-pro
 ## Choose where artwork appears
 
 - **Which project?** Place the media object inside that project's `media` array. Move it to another project by moving the object. Update `src` if you also move the asset file.
-- **Which categories?** Project `categories` supplies the defaults. A media object's `categories` overrides them: `["characters"]`, `["illustration", "characters"]`, or `[]` to hide that item from category galleries. It still appears inside its project. Existing media has explicit categories so videos and still images can be placed separately.
+- **Which categories?** Project `categories` supplies the defaults. A media object's `categories` overrides them: `["characters"]`, `["posters", "characters"]`, or `[]` to hide that item from category galleries. It still appears inside its project. Existing media has explicit categories so videos and still images can be placed separately.
 - **Homepage?** Set media `homeOrder` to a number, smallest first. Set it to `null` to remove it from the homepage. A featured video uses its poster on the homepage and plays inside its project/category.
 - **Tile title?** Optional media `title` overrides the project title in galleries.
 - **Layout?** `full` is full width; `wide` and `narrow` form an asymmetric 7/5 pair; `portrait` is centered and narrower. On phones all tiles become one column.
