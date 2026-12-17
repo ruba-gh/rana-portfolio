@@ -42,15 +42,46 @@ window.PORTFOLIO = {
       categories: [],
       media: [
         {
-          id: "cover",
+          id: "poster",
+          title: "سنة الطبعة",
           type: "image",
-          src: "assets/projects/sanat-al-tabaa/cover.jpg", // TODO: أضيفي صورة سنة الطبعة هنا.
-          alt: "سنة الطبعة",
-          caption: "",
+          src: "assets/projects/sanat-al-tabaa/poster.png", // TODO: صورة البوستر الأصلية posterrr.png.
+          alt: "بوستر سنة الطبعة، ثلاث شخصيات على خلفية بحر وسماء عند الغروب",
+          caption: "سنة الطبعة",
+          categories: ["illustration"],
+          homeOrder: null,
+          layout: "portrait",
+        },
+        {
+          id: "animation-1",
+          title: "سنة الطبعة · Animation 1",
+          type: "video",
+          src: "assets/projects/sanat-al-tabaa/animation-1.mp4", // TODO: ارفعي مقطع سنة الطبعة 1 هنا.
+          caption: "سنة الطبعة · Animation 1",
+          categories: ["animation"],
           homeOrder: null,
           layout: "full",
         },
-        // Optional video: add a media entry with src "assets/projects/sanat-al-tabaa/animation.mp4".
+        {
+          id: "animation-2",
+          title: "سنة الطبعة · Animation 2",
+          type: "video",
+          src: "assets/projects/sanat-al-tabaa/animation-2.mp4", // TODO: ارفعي مقطع سنة الطبعة 2 هنا.
+          caption: "سنة الطبعة · Animation 2",
+          categories: ["animation"],
+          homeOrder: null,
+          layout: "full",
+        },
+        {
+          id: "animation-3",
+          title: "سنة الطبعة · Animation 3",
+          type: "video",
+          src: "assets/projects/sanat-al-tabaa/animation-3.mp4", // TODO: ارفعي مقطع سنة الطبعة 3 هنا.
+          caption: "سنة الطبعة · Animation 3",
+          categories: ["animation"],
+          homeOrder: null,
+          layout: "full",
+        },
       ],
     },
     {
@@ -63,15 +94,47 @@ window.PORTFOLIO = {
       categories: [],
       media: [
         {
-          id: "cover",
+          id: "circus-tent",
+          title: "Circus tent",
           type: "image",
-          src: "assets/projects/the-moving-circus/cover.jpg", // TODO: أضيفي صورة The Moving Circus هنا.
-          alt: "The Moving Circus",
-          caption: "",
+          src: "assets/projects/the-moving-circus/circus-tent.png", // TODO: الصورة الأصلية shoebox view tent-2.png.
+          alt: "Cutaway painting of the circus tent with costumes, crates, and a lantern",
+          caption: "Circus tent",
           homeOrder: null,
           layout: "full",
         },
-        // Optional video: add a media entry with src "assets/projects/the-moving-circus/animation.mp4".
+        {
+          id: "noah-character-exploration",
+          title: "Noah · Character exploration",
+          type: "image",
+          src: "assets/projects/the-moving-circus/noah-character-exploration.png", // TODO: الصورة الأصلية noah character experiment-2.png.
+          alt: "Four early costume, pose, and color explorations for Noah",
+          caption: "Noah · Character exploration",
+          categories: ["characters"],
+          homeOrder: null,
+          layout: "full",
+        },
+        {
+          id: "noah-character-sheet",
+          title: "Noah · Character sheet",
+          type: "image",
+          src: "assets/projects/the-moving-circus/noah-character-sheet.png", // TODO: الصورة الأصلية noah character sheet.png2.png.
+          alt: "Noah’s character turnaround and facial expression studies",
+          caption: "Noah · Character sheet",
+          categories: ["characters"],
+          homeOrder: null,
+          layout: "full",
+        },
+        {
+          id: "storyboard-color-script",
+          title: "Storyboard & color script",
+          type: "image",
+          src: "assets/projects/the-moving-circus/storyboard-color-script.png", // TODO: الصورة الأصلية noah storyboardcolourscript.png.
+          alt: "Twelve storyboard panels following Noah from the circus entrance to a backstage encounter",
+          caption: "Storyboard & color script",
+          homeOrder: null,
+          layout: "full",
+        },
       ],
     },
     {
