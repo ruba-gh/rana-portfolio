@@ -3,7 +3,8 @@
    categories: project membership; media.categories overrides individual gallery placement.
    media.homeOrder: number = show on home (lowest first); null = hide from home.
    media.layout: full | wide | narrow | portrait. Media array order = project page order.
-   published: false hides a project from navigation, galleries, and its detail page.
+   published: false hides the group everywhere; galleryOnly: true keeps only its gallery tiles.
+   showInProjectList: false hides a project from the menu and project pagination.
    See README.md for examples. */
 window.PORTFOLIO = {
   site: {
@@ -22,11 +23,57 @@ window.PORTFOLIO = {
       },
       {
         id: "illustration",
-        title: "Illustration",
+        title: "Posters",
+      },
+      {
+        id: "sketchbook",
+        title: "Sketchbook",
       },
     ],
   },
   projects: [
+    {
+      id: "sanat-al-tabaa",
+      title: "سنة الطبعة",
+      subtitle: "",
+      year: "",
+      description: "سنة الطبعة",
+      published: true,
+      categories: [],
+      media: [
+        {
+          id: "cover",
+          type: "image",
+          src: "assets/projects/sanat-al-tabaa/cover.jpg", // TODO: أضيفي صورة سنة الطبعة هنا.
+          alt: "سنة الطبعة",
+          caption: "",
+          homeOrder: null,
+          layout: "full",
+        },
+        // Optional video: add a media entry with src "assets/projects/sanat-al-tabaa/animation.mp4".
+      ],
+    },
+    {
+      id: "the-moving-circus",
+      title: "The Moving Circus",
+      subtitle: "",
+      year: "",
+      description: "السيرك المتنقل",
+      published: true,
+      categories: [],
+      media: [
+        {
+          id: "cover",
+          type: "image",
+          src: "assets/projects/the-moving-circus/cover.jpg", // TODO: أضيفي صورة The Moving Circus هنا.
+          alt: "The Moving Circus",
+          caption: "",
+          homeOrder: null,
+          layout: "full",
+        },
+        // Optional video: add a media entry with src "assets/projects/the-moving-circus/animation.mp4".
+      ],
+    },
     {
       id: "doppelganger",
       title: "Doppelgänger",
@@ -34,7 +81,7 @@ window.PORTFOLIO = {
       year: "2022 / 2024",
       description:
         "Character design and hand-drawn animation from the Doppelgänger project.",
-      published: true,
+      published: false,
       categories: ["characters", "animation"],
       media: [
         {
@@ -77,7 +124,7 @@ window.PORTFOLIO = {
       year: "2022",
       description:
         "Character design and frame-by-frame animation for a class project.",
-      published: true,
+      published: false,
       categories: ["characters", "animation"],
       media: [
         {
@@ -103,34 +150,13 @@ window.PORTFOLIO = {
       ],
     },
     {
-      id: "beezy",
-      title: "Beezy",
-      subtitle: "Frame-by-frame animation",
-      year: "2024",
-      description:
-        "A personal animation project exploring hand-drawn character movement.",
-      published: true,
-      categories: ["animation"],
-      media: [
-        {
-          id: "film-5",
-          type: "video",
-          src: "assets/projects/beezy/film-5.mp4",
-          poster: "assets/projects/beezy/film-5.jpg",
-          caption: "Beezy",
-          categories: ["animation"],
-          homeOrder: null,
-          layout: "full",
-        },
-      ],
-    },
-    {
       id: "who-to-drown-with",
       title: "Who to drown with",
       subtitle: "Animatic",
       year: "2022",
       description: "A personal animatic, told through drawn frames.",
       published: true,
+      showInProjectList: false,
       categories: ["animation"],
       media: [
         {
@@ -151,7 +177,7 @@ window.PORTFOLIO = {
       subtitle: "Animatic",
       year: "2023",
       description: "An animatic created as a class project.",
-      published: true,
+      published: false,
       categories: ["animation"],
       media: [
         {
@@ -169,20 +195,32 @@ window.PORTFOLIO = {
     {
       id: "black-death",
       title: "Black Death",
-      subtitle: "Illustration",
+      subtitle: "",
       year: "",
       description: "A personal illustrated poster.",
       published: true,
+      galleryOnly: true,
       categories: ["illustration"],
       media: [
         {
           id: "art-1",
           type: "image",
           src: "assets/projects/black-death/art-1.png",
-          alt: "Black Death · Personal project",
-          caption: "Black Death · Personal project",
+          alt: "Black Death",
+          caption: "Black Death",
           categories: ["illustration"],
-          homeOrder: 2,
+          homeOrder: null,
+          layout: "narrow",
+        },
+        {
+          id: "basr",
+          title: "بسر",
+          type: "image",
+          src: "assets/projects/black-death/basr.jpg", // TODO: أضيفي بوستر بسر هنا.
+          alt: "بسر",
+          caption: "بسر",
+          categories: ["illustration"],
+          homeOrder: null,
           layout: "narrow",
         },
       ],
@@ -195,7 +233,8 @@ window.PORTFOLIO = {
       description:
         "A collection of personal illustration, silhouette practice and character studies.",
       published: true,
-      categories: ["characters", "illustration"],
+      galleryOnly: true,
+      categories: ["sketchbook"],
       media: [
         {
           id: "art-5",
@@ -203,8 +242,8 @@ window.PORTFOLIO = {
           src: "assets/projects/sketchbook/art-5.png",
           alt: "Costume and silhouette exploration · 2024",
           caption: "Costume and silhouette exploration · 2024",
-          categories: ["characters"],
-          homeOrder: 4,
+          categories: ["sketchbook"],
+          homeOrder: null,
           layout: "narrow",
           title: "Character explorations",
         },
@@ -214,7 +253,7 @@ window.PORTFOLIO = {
           src: "assets/projects/sketchbook/art-4.png",
           alt: "Character exploration",
           caption: "Character exploration",
-          categories: ["characters"],
+          categories: ["characters", "sketchbook"],
           homeOrder: null,
           layout: "portrait",
         },
@@ -224,7 +263,7 @@ window.PORTFOLIO = {
           src: "assets/projects/sketchbook/film-6.mp4",
           poster: "assets/projects/sketchbook/art-11.webp",
           caption: "Sketchbook",
-          categories: ["animation"],
+          categories: ["sketchbook"],
           homeOrder: null,
           layout: "full",
         },
@@ -234,7 +273,30 @@ window.PORTFOLIO = {
           src: "assets/projects/sketchbook/art-11.webp",
           alt: "Character head shape and expression sketches",
           caption: "Shape and expression studies",
-          categories: ["characters"],
+          categories: ["characters", "sketchbook"],
+          homeOrder: null,
+          layout: "full",
+        },
+      ],
+    },
+    {
+      id: "beezy",
+      title: "Beezy",
+      subtitle: "Frame-by-frame animation",
+      year: "2024",
+      description:
+        "A personal animation project exploring hand-drawn character movement.",
+      published: true,
+      galleryOnly: true,
+      categories: ["sketchbook"],
+      media: [
+        {
+          id: "film-5",
+          type: "video",
+          src: "assets/projects/beezy/film-5.mp4",
+          poster: "assets/projects/beezy/film-5.jpg",
+          caption: "Beezy",
+          categories: ["sketchbook"],
           homeOrder: null,
           layout: "full",
         },
@@ -247,6 +309,7 @@ window.PORTFOLIO = {
       year: "2022",
       description: "A short character animatic created around a TikTok sound.",
       published: true,
+      showInProjectList: false,
       categories: ["animation"],
       media: [
         {
